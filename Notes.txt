@@ -1,0 +1,45 @@
+Creating webServer:
+--------------------
+    ->it is created by using 'express module in a specific port'
+    -> express_module.listen(port, function)
+
+
+Routes
+------
+
+    ->routes also created by using express 
+    ->when doing http request the routed decides which response have to give for which request.
+    -> example route with created web server.
+            const express = require('express');
+
+            const app = express();
+            
+            const port = 3000;
+            
+            // creating routes
+            
+            app.get("/apple" , (req, res)=>{
+                res.send("Apple is in red color");
+            })
+            
+            
+            app.listen(port,()=>{
+                console.log("Server started and running successfully")
+            })
+
+
+Middlewares
+-----------
+    -> these are the present in middle of client and server.
+    -> these will check requestes before giving to server and worked through routes.
+    -> like validation of requests.
+    -> look at app.js file for more information.
+    -> // to know about middleware and more go through.https://expressjs.com/ -> guide .....
+
+
+Connect MongoDB with Node / Express js
+--------------------------------------
+
+
+
+
