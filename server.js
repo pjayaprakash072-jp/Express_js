@@ -10,6 +10,9 @@ dotenv.config();
 const port = process.env.PORT || 3000;
 
 app.use(bodyparser.json())
+
+
+
 mongoose.connect(process.env.MONGO_URI)
     .then(()=>{
         console.log("mongodb connection successfull")
@@ -20,6 +23,8 @@ mongoose.connect(process.env.MONGO_URI)
 
 
     app.use('/employees',employeeroutes)
+
+
 app.get("/", (req , res)=>{
     res.send("reouting is successfully");
 })
