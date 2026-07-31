@@ -1,7 +1,7 @@
 Creating webServer:
 --------------------
     ->it is created by using 'express module in a specific port'
-    -> express_module.listen(port, function)
+    -> express_module.listen(port, callbackfunction)
 
 
 Routes
@@ -40,6 +40,31 @@ Middlewares
 Connect MongoDB with Node / Express js
 --------------------------------------
 
+
+
+
+REST API :  
+--------
+    -> types:
+        -> SOAP , REST(modren web development).
+    -> what are API's
+        ->it is a set of protocols that allows different applications to communicate with each other.
+    -> what are REST API's
+        -> Representaional State Transfer Application programming Interface.
+        -> is a set of rules and convensions for building and interacting with web services.
+        -> these are used for CRUD operations.
+        -> these are designed to communicate b/w different software systems over the internet by using HTTP methods.
+    -> what are Methods
+            -> HTTP methods
+                -> GET - to get data
+                -> POST  - to post or store data 
+                -> PUT  - update data 
+                -> DELETE - Delete data
+    -> Routes
+        -> these are used to send requests to servers and they define how requests are handled and which resources are accessed.
+    -> MVC(Model View Contoller)
+        -> it is an architecutral pattern used to efficiently manage the application.
+    -> CURD(Create, Update, Read, Delete)
 
 
 
