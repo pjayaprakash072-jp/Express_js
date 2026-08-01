@@ -82,7 +82,7 @@ Authentication:
     -> Sessions
         -> maintaining ( tracking)  user in server is called Sessions (ex with the help of userid,...)
         -> have to install express-session package to work with sessions.
-        -> have to install package to store session in mongodb.
+        -> have to install package to store session in mongodb - connect-mongodb-session
 
     -> Cookies (is is as session id)
         -> same as sessions but it is done in client side(web browser).
@@ -95,6 +95,14 @@ Authentication:
         client <---------  session id(cookie) ----------- server
         client ----------  cookie(session id) ----------> server
         client <---------  Requested data     ----------- server
+
+Authentication points
+-------------------- 
+    -> session -user identity ✅
+    -> Login - User Authentication.
+    -> Password - Hash Password(Encryption) - have to install bcrypt npm package ✅ by using bcryptjs package.
+    -> Logout - Destroy Session when logout.
+
 
 
 
