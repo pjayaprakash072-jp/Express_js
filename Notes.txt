@@ -68,3 +68,33 @@ REST API :
 
 
 
+Authentication:
+==============
+    -> what is Authentication & types
+        -> Authentication is the process ofverifying  the identity of user, device , or a system  attempting to access a computer system.
+           , network , application .
+        -> types
+            -> statufull Authentication
+                -> authenticating based on user data is called stateful Authentication.
+            -> stateless Authentication
+                -> authenticating based on TOKENS(ex JWT,....) called stateless Authentication.
+    -> server side rendering
+    -> Sessions
+        -> maintaining ( tracking)  user in server is called Sessions (ex with the help of userid,...)
+        -> have to install express-session package to work with sessions.
+        -> have to install package to store session in mongodb.
+
+    -> Cookies (is is as session id)
+        -> same as sessions but it is done in client side(web browser).
+
+        simple example
+
+
+
+        client ----------  Login Request      ----------> server
+        client <---------  session id(cookie) ----------- server
+        client ----------  cookie(session id) ----------> server
+        client <---------  Requested data     ----------- server
+
+
+
