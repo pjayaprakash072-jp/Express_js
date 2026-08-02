@@ -20,6 +20,8 @@ app.set('view engine' ,'ejs')
 
 app.use(express.urlencoded({encoded : true}))
 
+const blocklistedtoken = [];
+
 
 
 const verifytoken = (req,res,next)=>{
@@ -27,6 +29,10 @@ const verifytoken = (req,res,next)=>{
     const usertoken = req.headers.authorization// here we are taking the token where in postman ->headers ->  Bearer token is there.
     if(usertoken){
         const token = usertoken.split(" ")[1] // because token i seccond positon ie after Bearer token
+
+        if(blocklistedtoken.includes(token)){
+            return res.status(200).json("Token no longer valid . please login again")
+        }
         jwt.verify(token , secretekey , (err , user)=>{
 
             if(err){
@@ -82,6 +88,9 @@ app.get('/jaya', (req, res)=>{
 app.get('/ganesh', (req, res)=>{
     res.render('ganesh')
 })
+
+
+
 app.post('/api/login', (req,res)=>{
 
     try{
@@ -133,6 +142,20 @@ app.delete('/api/delete/:userid' ,verifytoken, (req,res)=>{
     }else{
         res.status(401).json("you are not allowed to delete this account.")
     }
+})
+
+
+app.post('/api/logout' ,(req,res)=>{
+
+    const usertoken = req.headers.authorization;
+    if(!usertoken){
+        return res.status(400).json("no token provided");
+    }
+    const token = usertoken.split(" ")[1];
+
+    blocklistedtoken.push(token);
+
+    res.status(200).json('logout successfully')
 })
 
 
