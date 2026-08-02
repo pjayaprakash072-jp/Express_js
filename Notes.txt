@@ -96,12 +96,17 @@ Authentication:
         client ----------  cookie(session id) ----------> server
         client <---------  Requested data     ----------- server
 
-Authentication points
+Authentication points (Statefull)
 -------------------- 
     -> session -user identity ✅
     -> Login - User Authentication.
     -> Password - Hash Password(Encryption) - have to install bcrypt npm package ✅ by using bcryptjs package.
     -> Logout - Destroy Session when logout.
+
+Authentication (Stateless)
+---------------
+    -> JWT (Json Web Token)
+    -> to work with jwt  we have ot install package npm -> jsonwebtoken-> install by looking there.
 
 
 

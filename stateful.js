@@ -27,7 +27,7 @@ mongoose.connect("mongodb://127.0.0.1:27017/JP_db")
         console.log(err);
     })
 
-//usage of session in application.
+//usage of sessions in application.
     app.use(session({
         secret:"this is secret",
         resave : false,
