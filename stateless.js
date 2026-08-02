@@ -3,6 +3,7 @@ const mongoose = require('mongoose')
 const jwt = require('jsonwebtoken')
 
 const bodyparser = require('body-parser')
+const ejs = require('ejs')
 const dotenv = require('dotenv')
 
 const app = express();
@@ -13,6 +14,11 @@ app.use(express.json());
 
 dotenv.config();
 const secretekey = process.env.mysecretekey
+
+app.set('view engine' ,'ejs')
+// registration to get ejs files by using middleware.
+
+app.use(express.urlencoded({encoded : true}))
 
 
 
@@ -53,7 +59,29 @@ const users = [
         isAdmin : false
     }
 ]
+app.get('/api/login/:id' ,(req, res)=>{
 
+    const userid = req.params.id;
+
+    if(userid){
+        if(userid === "1"){
+            res.redirect("/jaya");
+        }else if(userid === '2'){
+            res.redirect('/ganesh')
+        }
+    }
+    else{
+        res.status(500).json("user not foune")
+    }
+})
+
+
+app.get('/jaya', (req, res)=>{
+    res.render('jaya')
+})
+app.get('/ganesh', (req, res)=>{
+    res.render('ganesh')
+})
 app.post('/api/login', (req,res)=>{
 
     try{
