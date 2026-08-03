@@ -109,5 +109,47 @@ Authentication (Stateless)
     -> to work with jwt  we have ot install package npm -> jsonwebtoken-> install by looking there.
 
 
+Hashing
+-------
 
+Hashing is the process of converting a password into a fixed, unreadable string (hash) to protect it. The original password cannot be obtained from the hash.
+
+Why do we use hashing?
+✅ To store passwords securely.
+✅ So the original password is never saved in the database.
+✅ Even if the database is leaked, passwords are protected.
+Where is hashing used?
+1. During Registration (Hash the password)
+
+Before saving the password:
+
+const hashedPassword = await bcrypt.hash(req.body.password, 10);
+
+Save hashedPassword in the database instead of the original password.
+
+2. During Login (Compare the password)
+
+When the user logs in:
+
+const isMatch = await bcrypt.compare(
+    req.body.password,
+    user.password
+);
+If isMatch is true → Login successful.
+If isMatch is false → Invalid password.
+Simple Example
+
+Original Password:
+
+12345
+
+After Hashing:
+
+$2b$10$K9mJ8xP2Yb4N5L6A7B8C9uD...
+
+Only the hashed value is stored in the database.
+
+One-line Memory Tip
+bcrypt.hash() → Convert password into a hash (Registration).
+bcrypt.compare() → Check entered password with stored hash (Login).
 
