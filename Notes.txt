@@ -48,7 +48,7 @@ REST API :
     -> types:
         -> SOAP , REST(modren web development).
     -> what are API's
-        ->it is a set of protocols that allows different applications to communicate with each other.
+        ->it is a set of protocols that allows different applications to communicate with each other.[Used for communication between systems]
     -> what are REST API's
         -> Representaional State Transfer Application programming Interface.
         -> is a set of rules and convensions for building and interacting with web services.
