@@ -43,8 +43,10 @@ Connect MongoDB with Node / Express js
 
 
 
-REST API :  
---------
+REST API :  (Representaional State Transfer) is a set of rules on how to organize HTTP message.  
+----------
+
+
     -> types:
         -> SOAP , REST(modren web development).
     -> what are API's
